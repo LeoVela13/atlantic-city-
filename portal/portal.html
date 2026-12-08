@@ -1,0 +1,1299 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101512">
+
+    <title>Atlantic City | Casino Online</title>
+<link rel="stylesheet" href="portal.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         AUTENTICACIÓN
+    =========================================== -->
+
+    <section id="auth-view" class="auth-page">
+
+        <div class="auth-background"></div>
+
+        <div class="auth-brand">
+            <div class="brand-symbol">♠</div>
+            <span>ATLANTIC <span class="brand-green">CITY</span></span>
+        </div>
+
+        <div class="auth-container">
+
+            <!-- INICIAR SESIÓN -->
+
+            <div id="login-view" class="auth-card">
+
+                <div class="auth-heading">
+                    <span class="eyebrow">BIENVENIDO DE NUEVO</span>
+
+                    <h1>Inicia sesión</h1>
+
+                    <p>
+                        Accede a tu cuenta y disfruta de Atlantic City.
+                    </p>
+                </div>
+
+                <form id="login-form">
+                    <fieldset class="access-roles"><legend>Tipo de acceso</legend>
+                      <label><input type="radio" name="login-role" value="cliente" checked><span>♠ Cliente</span></label>
+                      <label><input type="radio" name="login-role" value="admin"><span>◆ Administrador</span></label>
+                    </fieldset>
+
+                    <label for="email">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="tucorreo@ejemplo.com"
+                        required
+                    >
+
+                    <label for="password">Contraseña</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Ingresa tu contraseña"
+                        required
+                    >
+
+                    <div class="auth-options">
+                        <a href="#" id="forgot-password">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="login-button"
+                        class="btn-primary btn-full"
+                    >
+                        Iniciar sesión
+                    </button>
+
+                    <p id="login-message" class="message"></p>
+
+                </form>
+
+                <div class="auth-bottom">
+                    ¿Todavía no tienes cuenta?
+
+                    <button
+                        type="button"
+                        id="show-register"
+                        class="text-button"
+                    >
+                        Crear cuenta
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- REGISTRO -->
+
+            <div id="register-view" class="auth-card" hidden>
+
+                <div class="auth-heading">
+
+                    <span class="eyebrow">ÚNETE A ATLANTIC CITY</span>
+
+                    <h1>Crear cuenta</h1>
+
+                    <p>
+                        Registra tus datos para ingresar a la plataforma.
+                    </p>
+
+                </div>
+
+                <form id="register-form">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="register-name">Nombres</label>
+
+                            <input
+                                type="text"
+                                id="register-name"
+                                placeholder="Tus nombres"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="register-lastname">Apellidos</label>
+
+                            <input
+                                type="text"
+                                id="register-lastname"
+                                placeholder="Tus apellidos"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <label for="register-document-type">Tipo de documento</label>
+                    <select id="register-document-type" required>
+                        <option value="DNI">DNI</option>
+                        <option value="CE">Carné de extranjería</option>
+                        <option value="PASAPORTE">Pasaporte</option>
+                    </select>
+                    <label for="register-dni" id="register-document-label">Número de DNI</label>
+
+                    <input
+                        type="text"
+                        id="register-dni"
+                        placeholder="Ingresa los 8 dígitos"
+                        inputmode="numeric"
+                        maxlength="8"
+                        required
+                    >
+
+                    <label for="register-email">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="register-email"
+                        placeholder="tucorreo@ejemplo.com"
+                        required
+                    >
+
+                    <label for="register-password">Contraseña</label>
+
+                    <input
+                        type="password"
+                        id="register-password"
+                        placeholder="Crea una contraseña"
+                        required
+                    >
+
+                    <div class="form-separator"></div>
+
+                    <h3 class="form-subtitle">
+                        Método de pago preferido
+                    </h3>
+
+                    <label for="register-method">
+                        Método de recarga
+                    </label>
+
+                    <select id="register-method" required>
+
+                        <option value="">Selecciona un método</option>
+                        <option value="YAPE">Yape</option>
+                        <option value="PLIN">Plin</option>
+                        <option value="TRANSFERENCIA">
+                            Transferencia bancaria
+                        </option>
+
+                    </select>
+
+                    <label for="register-holder">
+                        Nombre del titular
+                    </label>
+
+                    <input
+                        type="text"
+                        id="register-holder"
+                        placeholder="Nombre del titular"
+                    >
+
+                    <!-- DATOS YAPE Y PLIN -->
+
+                    <div id="register-mobile-fields" hidden>
+
+                        <label for="register-phone">
+                            Número de celular
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="register-phone"
+                            placeholder="Número asociado a Yape o Plin"
+                        >
+
+                    </div>
+
+                    <!-- DATOS BANCARIOS -->
+
+                    <div id="register-bank-fields" hidden>
+
+                        <label for="register-bank">Banco</label>
+
+                        <select id="register-bank">
+
+                            <option value="">Selecciona tu banco</option>
+                            <option value="BCP">BCP</option>
+                            <option value="INTERBANK">Interbank</option>
+                            <option value="BBVA">BBVA</option>
+                            <option value="SCOTIABANK">Scotiabank</option>
+                            <option value="OTRO">Otro</option>
+
+                        </select>
+
+                        <label for="register-account">
+                            Número de cuenta
+                        </label>
+
+                        <input
+                            type="text"
+                            id="register-account"
+                            placeholder="Número de cuenta"
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn-primary btn-full"
+                    >
+                        Crear mi cuenta
+                    </button>
+
+                    <p id="register-message" class="message"></p>
+
+                </form>
+
+                <div class="auth-bottom">
+
+                    ¿Ya tienes una cuenta?
+
+                    <button
+                        type="button"
+                        id="show-login"
+                        class="text-button"
+                    >
+                        Iniciar sesión
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="auth-legal">
+            Plataforma de demostración académica.
+            Entretenimiento responsable.
+        </p>
+
+    </section>
+
+
+    <!-- ==========================================
+         PORTAL PRINCIPAL
+    =========================================== -->
+
+    <div id="portal-view" class="portal-layout" hidden>
+
+
+        <!-- ======================================
+             BARRA DE NAVEGACIÓN
+        ======================================= -->
+
+        <header class="topbar">
+
+            <div class="topbar-inner">
+
+                <!-- LOGO -->
+
+                <a href="#inicio" class="brand">
+
+                    <span class="brand-symbol">♠</span>
+
+                    <span>
+                        ATLANTIC
+                        <span class="brand-green">CITY</span>
+                    </span>
+
+                </a>
+
+
+                <!-- MENÚ PRINCIPAL -->
+
+                <nav class="main-nav">
+
+                    <a href="#inicio" class="nav-link active">
+                        <span class="nav-icon">⌂</span>
+                        Inicio
+                    </a>
+
+                    <a href="#featured-games" class="nav-link">
+                        <span class="nav-icon">🎲</span>
+                        Casino
+                    </a>
+
+                    <a href="#recargas" class="nav-link">
+                        <span class="nav-icon">▣</span>
+                        Recargas
+                    </a>
+
+                    <a href="#promociones" class="nav-link">
+                        <span class="nav-icon">✦</span>
+                        Promociones
+                    </a>
+
+                    <a href="#mi-cuenta" class="nav-link">
+                        <span class="nav-icon">♙</span>
+                        Mi cuenta
+                    </a>
+
+                    <a href="#reportar" class="nav-link report-nav">
+                        <span class="nav-icon">⚑</span>
+                        Reportar problema
+                    </a>
+
+                </nav>
+
+
+                <!-- ACCIONES -->
+
+                <div class="topbar-actions">
+
+                    <a href="#recargas" class="top-wallet">
+
+                        <span class="wallet-icon">◈</span>
+
+                        <span id="saldo-amount">
+                            S/ 0.00
+                        </span>
+
+                    </a>
+
+                    <button
+                        id="logout-button"
+                        class="btn-logout"
+                        type="button"
+                    >
+                        Salir
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             CONTENIDO PRINCIPAL
+        ======================================= -->
+
+        <main class="main-container">
+
+            <p id="portal-message" class="message"></p>
+
+
+            <!-- ==================================
+                 INICIO
+            =================================== -->
+
+            <section id="inicio" class="section-block">
+
+                <!-- PORTADA -->
+
+                <div class="hero-banner">
+
+                    <div class="hero-content">
+
+                        <span class="eyebrow">
+                            BIENVENIDO A ATLANTIC CITY
+                        </span>
+
+                        <h1>
+                            La emoción comienza
+                            <span>aquí.</span>
+                        </h1>
+
+                        <p>
+                            Descubre nuestros juegos, explora las promociones
+                            y disfruta de una experiencia de entretenimiento
+                            en una sola plataforma.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="#featured-games" class="btn-primary">
+                                Explorar casino
+                                <span>→</span>
+                            </a>
+
+                            <a href="#promociones" class="btn-outline">
+                                Ver promociones
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DECORACIÓN DE PORTADA -->
+
+                    <div class="hero-decoration">
+
+                        <div class="hero-circle"></div>
+
+                        <div class="hero-chip chip-one">♠</div>
+                        <div class="hero-chip chip-two">♦</div>
+                        <div class="hero-chip chip-three">♣</div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BIENVENIDA -->
+
+                <div class="welcome-row">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            TU ESPACIO PERSONAL
+                        </span>
+
+                        <h2>
+                            Hola,
+                            <span id="welcome-name">Jugador</span>
+                        </h2>
+
+                        <p>
+                            Consulta tu saldo y administra tu cuenta.
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="refresh-wallet"
+                        class="btn-outline refresh-button"
+                        type="button"
+                    >
+                        ↻ Actualizar saldo
+                    </button>
+
+                </div>
+
+
+                <!-- RESUMEN DE CUENTA -->
+
+                <div class="dashboard-grid">
+
+                    <article class="balance-card">
+
+                        <div class="balance-top">
+
+                            <span>Saldo disponible</span>
+
+                            <span class="balance-icon">◈</span>
+
+                        </div>
+
+                        <div class="balance-value">
+                            <span id="saldo-amount-card">
+                                Consulta tu billetera
+                            </span>
+                        </div>
+
+                        <div class="balance-bottom">
+
+                            <span id="saldo-updated">
+                                Saldo de tu cuenta
+                            </span>
+
+                            <span class="balance-status">
+                                <i></i>
+                                Cuenta activa
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <a href="#recargas" class="shortcut-card">
+
+                        <div class="shortcut-icon green-icon">
+                            ＋
+                        </div>
+
+                        <div>
+                            <h3>Recargar saldo</h3>
+                            <p>Agrega saldo a tu cuenta.</p>
+                        </div>
+
+                        <span class="shortcut-arrow">→</span>
+
+                    </a>
+
+
+                    <a href="#recargas" class="shortcut-card">
+
+                        <div class="shortcut-icon purple-icon">
+                            ↗
+                        </div>
+
+                        <div>
+                            <h3>Retirar saldo</h3>
+                            <p>Consulta las opciones de retiro.</p>
+                        </div>
+
+                        <span class="shortcut-arrow">→</span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- JUEGOS DESTACADOS -->
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            ENTRETENIMIENTO
+                        </span>
+
+                        <h2>Juegos destacados</h2>
+
+                    </div>
+
+                    <a href="#featured-games" class="simple-link">
+                        Ver todos →
+                    </a>
+
+                </div>
+
+
+                <div class="featured-games" id="featured-games">
+
+                    <button type="button" class="featured-game game-slots" data-game="slots">
+                        <img src="assets/slots-atlantic.jpg" alt="Máquina de tragamonedas con tres sietes" loading="lazy">
+                        <span class="game-tag">POPULAR</span>
+                        <div class="featured-game-copy"><h3>Tragamonedas</h3><p>Gira y combina símbolos.</p></div>
+                        <span class="featured-arrow">↗</span>
+                    </button>
+
+                    <button type="button" class="featured-game game-blackjack" data-game="blackjack">
+                        <img src="assets/blackjack-atlantic.jpg" alt="Cartas de blackjack y fichas" loading="lazy">
+                        <div class="featured-game-copy"><h3>Blackjack</h3><p>Pon a prueba tu estrategia.</p></div>
+                        <span class="featured-arrow">↗</span>
+                    </button>
+
+                    <button type="button" class="featured-game game-roulette" data-game="roulette">
+                        <img src="assets/roulette-atlantic.jpg" alt="Ruleta de casino" loading="lazy">
+                        <div class="featured-game-copy"><h3>Ruleta</h3><p>Elige tu número.</p></div>
+                        <span class="featured-arrow">↗</span>
+                    </button>
+
+                    <button type="button" class="featured-game game-poker" data-game="poker">
+                        <img src="assets/poker-atlantic.jpg" alt="Fichas y cartas de póker" loading="lazy">
+                        <div class="featured-game-copy"><h3>Póker</h3><p>Arma tu mejor combinación.</p></div>
+                        <span class="featured-arrow">↗</span>
+                    </button>
+
+                </div>
+
+                <div class="casino-wallet featured-wallet">
+                    <div><span class="casino-wallet-label">Saldo virtual de juegos</span><strong id="game-balance">S/ 1000.00</strong></div>
+                    <button id="reset-game-balance" class="btn-outline" type="button">Reiniciar saldo</button>
+                </div>
+
+                <!-- Ventana emergente reutilizable para los cuatro juegos -->
+                <div id="game-modal" class="game-modal" hidden aria-hidden="true">
+                    <div class="game-modal-backdrop" data-close-game></div>
+                    <div id="game-table" class="game-table game-modal-panel" role="dialog" aria-modal="true" aria-labelledby="current-game-label">
+                        <div class="game-table-header">
+                            <span id="current-game-label">Juego seleccionado</span>
+                            <button type="button" id="back-to-games" class="game-modal-close" aria-label="Cerrar ventana">×</button>
+                        </div>
+                        <div id="game-content" class="game-content"></div>
+                        <p id="game-message" class="message"></p>
+                    </div>
+                </div>
+
+                <div class="casino-disclaimer"><span>ⓘ</span>Los juegos utilizan créditos virtuales de demostración. No representan dinero real ni garantizan premios.</div>
+
+            </section>
+
+
+            <!-- ==================================
+                 RECARGAS Y RETIROS
+            =================================== -->
+
+            <section id="recargas" class="section-block">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            GESTIÓN DE DINERO
+                        </span>
+
+                        <h2>Mi billetera</h2>
+
+                        <p>
+                            Administra los movimientos de tu cuenta.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="wallet-grid">
+
+
+                    <!-- RECARGAS -->
+
+                    <article class="panel-card">
+
+                        <div class="panel-heading">
+
+                            <div class="panel-icon">
+                                ＋
+                            </div>
+
+                            <div>
+                                <h3>Realizar recarga</h3>
+                                <p>Agrega saldo a tu billetera.</p>
+                            </div>
+
+                        </div>
+
+
+                        <form id="deposit-form">
+
+                            <label for="deposit-amount">
+                                Monto de recarga (S/)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="deposit-amount"
+                                min="1"
+                                step="0.01"
+                                placeholder="Ejemplo: 50.00"
+                                required
+                            >
+
+
+                            <label for="deposit-method">
+                                Método de pago
+                            </label>
+
+                            <select id="deposit-method" required>
+
+                                <option value="">
+                                    Selecciona un método
+                                </option>
+
+                                <option value="YAPE">Yape</option>
+
+                                <option value="PLIN">Plin</option>
+
+                                <option value="TRANSFERENCIA">
+                                    Transferencia bancaria
+                                </option>
+
+                            </select>
+
+
+                            <!-- YAPE Y PLIN -->
+
+                            <div id="deposit-mobile-fields" hidden>
+
+                                <label for="deposit-phone">
+                                    Número de celular
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="deposit-phone"
+                                    placeholder="Número de Yape o Plin"
+                                >
+
+                            </div>
+
+
+                            <!-- BANCO -->
+
+                            <div id="deposit-bank-fields" hidden>
+
+                                <label for="deposit-bank">
+                                    Banco
+                                </label>
+
+                                <select id="deposit-bank">
+
+                                    <option value="">
+                                        Selecciona un banco
+                                    </option>
+
+                                    <option value="BCP">BCP</option>
+
+                                    <option value="INTERBANK">
+                                        Interbank
+                                    </option>
+
+                                    <option value="BBVA">BBVA</option>
+
+                                    <option value="SCOTIABANK">
+                                        Scotiabank
+                                    </option>
+
+                                    <option value="OTRO">Otro</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                id="deposit-button"
+                                class="btn-primary btn-full"
+                            >
+                                Continuar recarga
+                            </button>
+
+                            <p
+                                id="deposit-message"
+                                class="message"
+                            ></p>
+
+                        </form>
+
+                    </article>
+
+
+
+                    <!-- RETIROS -->
+
+                    <article class="panel-card">
+
+                        <div class="panel-heading">
+
+                            <div class="panel-icon purple-panel-icon">
+                                ↗
+                            </div>
+
+                            <div>
+                                <h3>Solicitar retiro</h3>
+                                <p>Registra una solicitud de retiro.</p>
+                            </div>
+
+                        </div>
+
+
+                        <form id="withdraw-form">
+
+                            <label for="withdraw-amount">
+                                Monto de retiro (S/)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="withdraw-amount"
+                                min="1"
+                                step="0.01"
+                                placeholder="Ejemplo: 30.00"
+                                required
+                            >
+
+
+                            <div class="info-note">
+
+                                <span>ⓘ</span>
+
+                                <p>
+                                    Verifica que tengas saldo suficiente
+                                    antes de continuar.
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                id="withdraw-button"
+                                class="btn-secondary btn-full"
+                            >
+                                Solicitar retiro
+                            </button>
+
+                            <p
+                                id="withdraw-message"
+                                class="message"
+                            ></p>
+
+                        </form>
+
+                    </article>
+
+                </div>
+
+
+                <!-- HISTORIAL -->
+
+                <article class="panel-card history-card">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Historial de movimientos</h3>
+                            <p>Consulta tus últimas operaciones.</p>
+                        </div>
+
+                        <span class="history-icon">▤</span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Monto</th>
+                                    <th>Estado</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="wallet-history-body">
+
+                                <tr>
+                                    <td colspan="4" class="table-empty">
+                                        Todavía no hay movimientos.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p
+                        id="wallet-history-message"
+                        class="message"
+                    ></p>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- ==================================
+                 PROMOCIONES
+            =================================== -->
+
+          
+<!-- ==================================
+     PROMOCIONES ATLANTIC CITY
+=================================== -->
+
+<section id="promociones" class="section-block promotions-section">
+
+    <div class="section-heading promotions-heading">
+        <div>
+            <span class="eyebrow">BENEFICIOS EXCLUSIVOS</span>
+            <h2>Promociones Atlantic City</h2>
+            <p>Descubre los beneficios y novedades disponibles en nuestra plataforma.</p>
+        </div>
+
+        <div class="promotions-status">
+            <span class="status-dot"></span>
+            Promociones disponibles
+        </div>
+    </div>
+
+
+    <!-- PROMOCIÓN PRINCIPAL -->
+
+    <div class="promotion-hero">
+
+        <div class="promotion-hero-content">
+
+            <span class="promotion-hero-tag">ATLANTIC CITY</span>
+
+            <h2>Hay más formas de disfrutar.</h2>
+
+            <p>
+                Explora nuestras promociones y descubre los beneficios
+                disponibles para los usuarios de la plataforma.
+            </p>
+
+            <a href="#promotions-list" class="promotion-hero-button">
+                Explorar promociones <span>→</span>
+            </a>
+
+        </div>
+
+        <div class="promotion-hero-art">
+            <div class="promotion-coin coin-one">♠</div>
+            <div class="promotion-coin coin-two">♦</div>
+            <div class="promotion-coin coin-three">♣</div>
+            <div class="promotion-main-symbol">✦</div>
+        </div>
+
+        <div class="promotion-hero-decoration"></div>
+
+    </div>
+
+
+    <!-- BENEFICIOS -->
+
+    <div class="promotion-benefits">
+
+        <div class="promotion-benefit">
+
+            <div class="benefit-icon">✦</div>
+
+            <div>
+                <h3>Ofertas especiales</h3>
+                <p>Consulta las promociones publicadas.</p>
+            </div>
+
+        </div>
+
+
+        <div class="promotion-benefit">
+
+            <div class="benefit-icon">◈</div>
+
+            <div>
+                <h3>Beneficios disponibles</h3>
+                <p>Conoce las condiciones de cada promoción.</p>
+            </div>
+
+        </div>
+
+
+        <div class="promotion-benefit">
+
+            <div class="benefit-icon">♧</div>
+
+            <div>
+                <h3>Novedades</h3>
+                <p>Mantente informado sobre nuevas ofertas.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LISTA DINÁMICA DE PROMOCIONES -->
+
+    <div class="promotion-list-heading">
+
+        <div>
+            <span class="eyebrow">DESCUBRE MÁS</span>
+            <h3>Promociones disponibles</h3>
+        </div>
+
+        <span class="promotion-count-label">
+            Atlantic City
+        </span>
+
+    </div>
+
+
+    <div id="promotions-list" class="promotions-grid">
+
+        <div class="empty-message">
+            Las promociones aparecerán aquí.
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+            <!-- ==================================
+                 MI CUENTA
+            =================================== -->
+
+            <section id="mi-cuenta" class="section-block">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            INFORMACIÓN PERSONAL
+                        </span>
+
+                        <h2>Mi cuenta</h2>
+
+                        <p>
+                            Consulta los datos de tu perfil.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <article class="panel-card profile-card">
+
+                    <div class="profile-header">
+
+                        <div class="profile-avatar">
+                            ♠
+                        </div>
+
+                        <div>
+
+                            <h3>Mi perfil</h3>
+
+                            <p>
+                                Información registrada en Atlantic City.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="profile-info" class="profile-info">
+
+                        <p>
+                            Los datos de tu cuenta aparecerán aquí.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- ==================================
+                 REPORTAR PROBLEMAS
+            =================================== -->
+
+            <section id="reportar" class="section-block">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            CENTRO DE ATENCIÓN
+                        </span>
+
+                        <h2>¿Necesitas ayuda?</h2>
+
+                        <p>
+                            Comunica cualquier inconveniente que tengas
+                            en la plataforma.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-layout">
+
+
+                    <!-- INFORMACIÓN DE SOPORTE -->
+
+                    <div class="report-information">
+
+                        <span class="report-big-icon">♧</span>
+
+                        <h3>Centro de soporte</h3>
+
+                        <p>
+                            Cuéntanos qué sucedió. Puedes reportar
+                            inconvenientes con tu cuenta, recargas,
+                            retiros o juegos.
+                        </p>
+
+                        <div class="support-detail">
+                            <span>✓</span>
+                            Atención de incidencias
+                        </div>
+
+                        <div class="support-detail">
+                            <span>✓</span>
+                            Seguimiento de problemas
+                        </div>
+
+                        <div class="support-detail">
+                            <span>✓</span>
+                            Ayuda con tu cuenta
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FORMULARIO DE REPORTE -->
+
+                    <form id="report-form" class="report-form">
+
+                        <h3>Enviar un reporte</h3>
+
+                        <p>
+                            Describe el inconveniente que has tenido.
+                        </p>
+
+
+                        <label for="report-category">
+                            Categoría del problema
+                        </label>
+
+                        <select id="report-category" required>
+
+                            <option value="">
+                                Selecciona una categoría
+                            </option>
+
+                            <option value="Cuenta">
+                                Problema con mi cuenta
+                            </option>
+
+                            <option value="Recarga">
+                                Problema con una recarga
+                            </option>
+
+                            <option value="Retiro">
+                                Problema con un retiro
+                            </option>
+
+                            <option value="Juego">
+                                Problema con un juego
+                            </option>
+
+                            <option value="Promociones">
+                                Problema con una promoción
+                            </option>
+
+                            <option value="Otro">
+                                Otro inconveniente
+                            </option>
+
+                        </select>
+
+
+                        <label for="report-description">
+                            Descripción del problema
+                        </label>
+
+                        <textarea
+                            id="report-description" minlength="5" maxlength="2000"
+                            rows="5"
+                            placeholder="Explica detalladamente qué sucedió..."
+                            required
+                        ></textarea>
+
+
+                        <button
+                            type="submit"
+                            class="btn-primary btn-full"
+                        >
+                            Enviar reporte →
+                        </button>
+
+
+                        <p
+                            id="report-message"
+                            class="message"
+                        ></p>
+
+
+                        <small>
+                            Puedes consultar el estado y la respuesta de tus reportes abajo.
+                        </small>
+
+                    </form>
+
+                </div>
+                <div class="report-history-panel">
+                    <h3>Mis reportes</h3>
+                    <button type="button" id="refresh-reports" class="btn-primary">Actualizar reportes</button>
+                    <div id="report-history" aria-live="polite"></div>
+                </div>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- ======================================
+             PIE DE PÁGINA
+        ======================================= -->
+
+        <footer class="site-footer">
+
+            <div class="footer-brand">
+
+                <span class="brand-symbol">♠</span>
+
+                ATLANTIC
+                <span class="brand-green">CITY</span>
+
+            </div>
+
+            <p>
+                Plataforma de demostración académica.
+            </p>
+
+            <p class="footer-small">
+                © 2026 Atlantic City. Todos los derechos reservados.
+            </p>
+
+            <p class="footer-small">
+                Entretenimiento responsable.
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ==========================================
+         LIBRERÍAS Y JAVASCRIPT
+    =========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../config.js"></script>
+
+    <script src="portal.js"></script>
+
+
+    <script src="operaciones.js"></script>
+    <script src="juegos.js"></script>
+
+</body>
+</html>

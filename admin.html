@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#08182b">
+  <meta name="description" content="Sistema de gestión de clientes Atlantic City">
+
+  <title>ATLANTIC CITY | CRM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/proteccion.js" defer></script>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">AC</div>
+      <div>
+        <b>ATLANTIC CITY</b>
+        <small>GESTIÓN DE CLIENTES</small>
+      </div>
+    </div>
+
+    <div class="nav-label">MENÚ PRINCIPAL</div>
+
+    <nav id="navigation" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+        <button class="nav-item" data-page="solicitudes">
+  Solicitudes de beneficios
+</button>
+      </button>
+
+      <button type="button" class="nav-item" data-page="cliente">
+        <span class="nav-icon">♙</span>
+        <span>Clientes</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="visita">
+        <span class="nav-icon">◷</span>
+        <span>Visitas</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="promocion">
+        <span class="nav-icon">✧</span>
+        <span>Promociones</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="segmento">
+        <span class="nav-icon">◉</span>
+        <span>Segmentación</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="interaccion">
+        <span class="nav-icon">☏</span>
+        <span>Interacciones</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="incidencia">
+        <span class="nav-icon">⚑</span>
+        <span>Atención al cliente</span>
+      </button>
+
+      <div class="nav-label secondary-label">ADMINISTRACIÓN</div>
+
+      <button type="button" class="nav-item" data-page="empleado">
+        <span class="nav-icon">♧</span>
+        <span>Empleados</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="juego">
+        <span class="nav-icon">♢</span>
+        <span>Juegos</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="reportes">
+        <span class="nav-icon">▤</span>
+        <span>Reportes</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="status-dot"></span>
+      Sistema CRM
+      <small>Conexión Supabase</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-heading">
+        <div class="eyebrow">
+          ATLANTIC CITY / <span id="crumb">INICIO</span>
+        </div>
+        <h1 id="page-title">Dashboard</h1>
+      </div>
+
+      <div class="top-actions">
+        <span class="connection" id="connection" data-status="loading">
+          Verificando conexión...
+        </span>
+
+        <span id="userEmail">Cargando usuario...</span>
+
+        <button
+          type="button"
+          id="logoutButton"
+          class="btn btn-light"
+        >
+          Cerrar sesión
+        </button>
+
+        <div class="avatar" aria-label="Atlantic City">AC</div>
+      </div>
+    </header>
+
+    <section
+      id="page-content"
+      class="content"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <div class="loading">
+        Preparando el sistema CRM...
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Atlantic City · Sistema de Gestión de Clientes
+    </footer>
+  </main>
+
+  <dialog id="record-dialog">
+    <form id="record-form">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">GESTIÓN DE REGISTROS</span>
+          <h2 id="dialog-title">Nuevo registro</h2>
+        </div>
+
+        <button
+          type="button"
+          class="icon-button"
+          id="close-dialog"
+          aria-label="Cerrar ventana"
+        >
+          ×
+        </button>
+      </div>
+
+      <div id="form-fields" class="form-grid"></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-light" id="cancel-dialog">
+          Cancelar
+        </button>
+
+        <button type="submit" class="btn btn-primary">
+          Guardar registro
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
+</body>
+</html>
